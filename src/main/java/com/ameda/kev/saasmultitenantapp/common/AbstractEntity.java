@@ -6,14 +6,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
-import static jakarta.persistence.GenerationType.*;
 
 /**
  * Author: kev.Ameda
@@ -25,6 +26,12 @@ import static jakarta.persistence.GenerationType.*;
 @NoArgsConstructor
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
+@FilterDef(
+        name = "tenantFilter",
+        parameters =@ParamDef( name="tenantId", type= String.class),
+        defaultCondition = "tenant_id = :tenantId"
+)
+@Filter( name = "tenantFilter")
 public class AbstractEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -51,7 +58,7 @@ public class AbstractEntity {
             this.deleted = false;
         }
         if (this.tenantId == null ){
-            this.tenantId =LocalDateTime.now().toString()+":"+"tenant-id:"+java.util.UUID.randomUUID().toString();
+            this.tenantId ="default";
         }
     }
 
