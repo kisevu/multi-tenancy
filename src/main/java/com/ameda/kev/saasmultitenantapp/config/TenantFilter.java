@@ -13,8 +13,8 @@ import java.io.IOException;
  * Author: kev.Ameda
  */
 
-@Component
-@Order( Ordered.HIGHEST_PRECEDENCE)
+//@Component
+//@Order( Ordered.HIGHEST_PRECEDENCE)
 public class TenantFilter implements Filter {
 
 

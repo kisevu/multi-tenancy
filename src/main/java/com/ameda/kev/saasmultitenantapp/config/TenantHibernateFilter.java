@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 /**
  * Author: kev.Ameda
  */
-@Aspect
-@Component
+//@Aspect
+//@Component
 public class TenantHibernateFilter {
 
     /**
