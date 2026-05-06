@@ -1,5 +1,6 @@
 package com.ameda.kev.saasmultitenantapp.controller;
 
+import com.ameda.kev.saasmultitenantapp.common.PageResponse;
 import com.ameda.kev.saasmultitenantapp.requests.CategoryRequest;
 import com.ameda.kev.saasmultitenantapp.responses.CategoryCreatedResponse;
 import com.ameda.kev.saasmultitenantapp.responses.CategoryResponse;
@@ -56,9 +57,13 @@ public class CategoryResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<CategoryResponse>> findAllCategories(){
-        List<CategoryResponse> categories = this.categoryService.findAll();
-        return ResponseEntity.ok(categories);
+    public ResponseEntity<PageResponse<CategoryResponse>> findAllCategories(
+            @RequestParam(name = "page", defaultValue = "0")
+            final int page,
+            @RequestParam(name = "size", defaultValue = "10")
+            final int size
+    ) {
+        return ResponseEntity.ok(this.categoryService.findAll(page, size));
     }
 
 

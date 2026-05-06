@@ -1,5 +1,7 @@
 package com.ameda.kev.saasmultitenantapp.services;
 
+import com.ameda.kev.saasmultitenantapp.common.PageResponse;
+
 import java.util.List;
 
 /**
@@ -15,5 +17,5 @@ public interface BasicService<I,O> {
 
     void delete(final String id);
 
-    List<O> findAll();
+    PageResponse<O> findAll(final int page, final int size);
 }

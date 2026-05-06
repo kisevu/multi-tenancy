@@ -18,7 +18,6 @@ import java.io.IOException;
 public class TenantFilter implements Filter {
 
 
-
     private static final String TENANT_HEADER = "X-Tenant-ID";
 
     /**

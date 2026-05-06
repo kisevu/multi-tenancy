@@ -1,18 +1,22 @@
 package com.ameda.kev.saasmultitenantapp.services.impl;
 
+import com.ameda.kev.saasmultitenantapp.common.PageResponse;
 import com.ameda.kev.saasmultitenantapp.entities.Category;
+import com.ameda.kev.saasmultitenantapp.entities.Product;
 import com.ameda.kev.saasmultitenantapp.exceptions.CategoryCreationNotAllowedException;
 import com.ameda.kev.saasmultitenantapp.exceptions.CategoryNotFoundException;
 import com.ameda.kev.saasmultitenantapp.mappers.CategoryMapper;
 import com.ameda.kev.saasmultitenantapp.repository.CategoryRepository;
 import com.ameda.kev.saasmultitenantapp.requests.CategoryRequest;
 import com.ameda.kev.saasmultitenantapp.responses.CategoryResponse;
+import com.ameda.kev.saasmultitenantapp.responses.ProductResponse;
 import com.ameda.kev.saasmultitenantapp.services.category.CategoryService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -70,11 +74,15 @@ public class CategoryServiceImpl  implements CategoryService {
         this.categoryRepository.delete(category);
     }
 
+
+
     @Override
-    public List<CategoryResponse> findAll() {
-        return this.categoryRepository.findAll().stream()
-                .map(this.mapper::toResponse)
-                .toList();
+    public PageResponse<CategoryResponse> findAll(int page, int size) {
+        final PageRequest pageRequest = PageRequest.of(page,size);
+        final Page<Category> products = this.categoryRepository.findAll(pageRequest);
+        Page<CategoryResponse> productResponses = products.map(this.mapper::toResponse);
+        return PageResponse.of(productResponses);
+
     }
 
 
