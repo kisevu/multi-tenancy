@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 @Setter
 @Builder
 public class ProductResponse {
+    private String id;
     private String name;
     private String reference;
     private String description;
